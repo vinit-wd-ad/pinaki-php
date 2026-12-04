@@ -1,5 +1,5 @@
 <?php
-include "../config.php";
+include "../my-config.php";
 
 if (isset($_POST)) {
     $to = $adminEmails;
