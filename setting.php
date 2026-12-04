@@ -1,9 +1,10 @@
 <?php
 
 define('ABS_PATH', __DIR__ . '/');
-// define('BASE_URL', 'https://pinaki.adsensedesigns.com/');
-// define('BASE_URL', 'http://localhost/Pinaki/');
-define('BASE_URL', 'http://local.pinaki.com/');
+$protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' || $_SERVER['SERVER_PORT'] == 443) ? "https://" : "http://";
+$host = $_SERVER['HTTP_HOST'];
+$scriptDir = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
+define('BASE_URL', $protocol . $host . $scriptDir . '/');
 
 $url = $_SERVER['REQUEST_URI'];
 
@@ -37,31 +38,31 @@ if ($url === '/') {
 } else if ($url === '/cdsco-dcgi-license') {
     $active = 'cdsco-dcgi-license';
     $page_active = 'services';
-     $ser_active = '';
+    $ser_active = '';
 } else if ($url === '/nppa-pricing-overcharging-matters') {
     $active = 'nppa-pricing-overcharging-matters';
     $page_active = 'services';
-     $ser_active = '';
+    $ser_active = '';
 } else if ($url === '/fssai-food-license') {
     $active = 'fssai-food-license';
     $page_active = 'services';
-     $ser_active = '';
+    $ser_active = '';
 } else if ($url === '/legalization-mea-embassy') {
     $active = 'legalization-mea-embassy';
     $page_active = 'services';
-     $ser_active = '';
+    $ser_active = '';
 } else if ($url === '/state-license') {
     $active = 'state-license';
     $page_active = 'services';
-     $ser_active = '';
+    $ser_active = '';
 } else if ($url === '/central-bureau-of-narcotics-quota') {
     $active = 'central-bureau-of-narcotics-quota';
     $page_active = 'services';
-     $ser_active = '';
+    $ser_active = '';
 } else if ($url === '/dsir') {
     $active = 'dsir';
     $page_active = 'services';
-     $ser_active = '';
+    $ser_active = '';
 } else if ($url === '/our-clients') {
     $page_active = 'our-clients';
     $ser_active = '';
